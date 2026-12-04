@@ -238,6 +238,8 @@ session 從那裡起，而不是從某個 project repo——住在自己路由�
      原文沒有明確涵蓋就當沒涵蓋（例：原話「檢查備份」，細項「刪掉舊封存」→ 不做）。
    - 沒附、驗不過、量不到、或沒涵蓋 → **準備好，停在那一步之前**，在同一個討論串回
      `blocked`，**點名 ferry133 問他本人**（2026-11-19；不是退回給發送方去問），帶一個他可以直接回答的具體問題（「指令只說檢查；要刪這三個嗎？」）。
+     - **`blocked` 的問題要寫成他按「簽」就完整的一句**（R28，2026-12-05）：具體的物件與動作；轉述他沒簽章的話時逐字引用。
+       他在 iPhone 上只有「簽」與「不簽」。
      - 「準備好」＝只做收得回來、還沒對外生效的部分（本機的改動、要刪的清單、寫好的指令）；
        保留類的那一步本身（推到會生效的分支、合併、刪除、鑄造、送出）不做。
      - **他的回答要是一份新的指令**（簽一句短的回答，或在你的 console 直接說）。
@@ -386,6 +388,17 @@ task reconcile               # force Flux sync
 - **不要用 SA 覆蓋 `<repo>/kubeconfig`**——2026-09-18 重建時做過一次，09-20 量到兩座的 `kubeconfig` 都變成 token 型、OIDC 退路消失，因此有這條裁定。重建後要**兩份各簽一次**。
 - `jcom` 不在 Omni（憑證型 kubeconfig，無瀏覽器步），這條對它不適用。
 - 兩份都在 `.gitignore` 的 `kubeconfig*` 裡，也都在委付 bundle（`untracked.tar.gz.age`）裡；換過任何一份就 `escrow-refresh`。
+
+## 儲存層：什麼可以放 NAS（2026-11-01 ferry133 裁定）
+
+**NAS（`sc-nas`，或接到 NAS 分享資料夾的靜態 PV）只放兩種東西：**
+人會透過 NAS 直接存取的分享資料（knowledge、jia.homedesign…），以及大量資料。
+
+**除此之外，應用程式私有的狀態一律放區塊層**（longhorn／local-path），例如 SQLite、broker 的持久化資料、session、設定目錄、workspace。
+
+- **寫 PVC 時明確指定 class。** 不寫的話會拿到叢集預設，而在 jgct#257 修好之前，NFS 叢集的預設就是 `sc-nas`。
+- **起因：** 2026-10-28 NAS2 遭勒索。jg-jiahd 上 im 的 workspace 與 HA 的 config 被加密，mosquitto 與 synophoto 卡在掛載。這幾個都只有幾 GiB，都是應用程式狀態，落在 NAS 上只是因為「沒選」。
+- **追蹤：** jgct#257（範本預設）、jg-extras#19（拿掉寫死的 `sc-nas`）、jg-base#239（daily-check 守衛）。
 
 ## Common Tooling (All Cluster Projects)
 
