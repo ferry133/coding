@@ -196,7 +196,7 @@ session 從那裡起，而不是從某個 project repo——住在自己路由�
 
 各專案自己的形狀（誰是上游、在哪驗證）寫在該專案的文件裡，不在這裡重複。
 
-## agent 之間的委派（2026-11-13～15 ferry133 裁定；R 編號指 fleet-ops `openspec/changes/agent-delegation-envelope/proposal.md` 的裁定表）
+## agent 之間的委派（2026-11-13～15 ferry133 裁定；R 編號指 fleet-ops `openspec/changes/archive/2026-12-06-agent-delegation-envelope/proposal.md` 的裁定表）
 
 **現在生效的範圍（2026-11-22 起，`fleet-ops-4c [50fff3]`）**：**每一段都生效，包括最後一段「chamber」。**
 - 正式伺服器是 `chamber.janncot.com`，跑在 `jcom` 上；房間 `fac`、`cust-jcom` 已經開好。
