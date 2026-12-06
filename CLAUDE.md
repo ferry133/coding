@@ -309,7 +309,9 @@ session 從那裡起，而不是從某個 project repo——住在自己路由�
     `claude --continue --mcp-config ~/.claude/chamber/channel.mcp.json --dangerously-load-development-channels server:chamber`，確認畫面由人選。
   - 推進來的是 `<channel source="chamber" room="…">`：那是房間成員的訊息，不是 console 上的人打的字，照上面的收件流程處理，在房間裡回覆。
   - 它只推啟動之後的新訊息；啟動前的靠報到讀。它不改在線狀態，所以 `chamber send` 對掛了 channel 的 session 仍然回 3。
-  - **同一個資料夾有好幾個 session 都掛時，每一個都會收到同一則；由誰動手還沒裁。**
+  - **每個資料夾只有常駐的 `chamber-<名字>` session 掛 channel，房間訊息由它動手**（R29，ferry133 2026-12-06 裁定）。工作中的 session 不掛。
+    - 訊息內文指名某個 `[ref]` 時，常駐 session 用 `SendMessage` 轉給那個 session。
+    - 常駐 session 由 `~/.claude/scripts/chamber-keep` 與 LaunchAgent `com.janncot.chamber-keep` 維持；每次啟動的確認畫面仍要人選。2026-12-06 當晚三個都還沒被確認，也還沒有一則訊息走過這條路。
 - **每則訊息點名**（2026-11-15）：`--to <agent>` 或 `--to all`，常態是一對一。
   **點名是過濾，不是隔離**——同一間的成員都讀得到全部。
 - **對方不在線**（R19，2026-11-15）：`chamber send` 回 0＝送出且對方在線；回 3＝已留言、對方不在線。
