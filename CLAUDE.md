@@ -243,7 +243,6 @@ session 從那裡起，而不是從某個 project repo——住在自己路由�
        - `chamber send` 會自己在最後加一行 `chambersign://request?n=…`，不要自己寫。它回 3（`chamber-sign` 不在線）是常態，不是故障。
        - 簽好的指令由 `chamber-sign` 帳號送回、點名你，標頭是 `signer: ferry133`。照舊用 `directive-verify` 驗；寄件帳號不是依據。
        - 2026-12-07 在 `fac` 走通四次。通知程式目前是這台 Mac 上的 LaunchAgent `com.janncot.chamber-sign-notify`，Mac 關機時不會有通知；還沒搬進 jcom（`ferry133/jg-extras#32`）。
-       - **過了合理時間沒有回音 → 改點名 `ferry133` 本人再問一次**，並在紀錄寫明通知沒到。
        - 兩座 im 不適用這一條：它們照 `k8scc` 的 im-policy 點名他本人。不在房間裡的 `blocked`（console、`SendMessage`、issue）也照舊。
      - **`blocked` 的問題要寫成他按「簽」就完整的一句**（R28，2026-12-05）：具體的物件與動作；轉述他沒簽章的話時逐字引用。
        他在 iPhone 上只有「簽」與「不簽」。
